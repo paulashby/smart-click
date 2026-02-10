@@ -23,12 +23,73 @@ CLICK_FILE = "click.wav"
 OUTPUT_FILE = "click_adjusted.wav"
 
 WINDOW_DURATION = 0.1  # seconds per RMS measurement
-MIN_GAIN = 0.05        # lowest click gain in quiet sections
-SMOOTHING = 3          # number of RMS frames to average
-SHAPE = 1.0            # non-linear shaping (higher = more contrast)
-LOOKAHEAD_SEC = 0.05   # seconds to lookahead
-MAKEUP_GAIN_DB = 14.0  # overall gain for monitoring
 
+MIN_GAIN = 0.2         # lowest click gain in quiet sections
+SMOOTHING = 50         # number of RMS frames to average
+SHAPE = 2            # non-linear shaping (higher = more contrast)
+LOOKAHEAD_SEC = 0.05   # seconds to lookahead
+MAKEUP_GAIN_DB = 22.0  # overall gain for monitoring
+
+"""
+Rush, Guru, Sertraline, Oblivion
+--------------------------------
+MIN_GAIN  0.3
+SMOOTHINGg 3
+SHAPE 1.0
+MAKEUP_GAIN_DB 13.0
+
+Doors - Rehearsal 1
+-------------------
+MIN_GAIN 0.2
+SMOOTHING 3
+SHAPE 1.0
+MAKEUP_GAIN_DB 5.0
+
+Doors - Rehearsal 2
+-------------------
+MIN_GAIN 0.1
+SMOOTHING 100 (seriously)
+SHAPE 1.0
+MAKEUP_GAIN_DB 25.0
+
+Rush - Rehearsal 2
+--------------------------------
+MIN_GAIN  0.2
+SMOOTHING 10
+SHAPE 3.0
+MAKEUP_GAIN_DB 22.0
+
+Rush cl (click limited version) - Rehearsal 2
+---------------------------------------------
+MIN_GAIN  0.2
+SMOOTHING 10
+SHAPE 1.0
+MAKEUP_GAIN_DB 22.0
+
+Guru - Rehearsal 2
+-------------------
+MIN_GAIN  0.2
+SMOOTHING 10
+SHAPE 1.0
+MAKEUP_GAIN_DB 22.0
+
+Setraline - Rehearsal 2
+-----------------------
+MIN_GAIN = 0.2         # lowest click gain in quiet sections
+SMOOTHING = 25         # number of RMS frames to average
+SHAPE = 2.0            # non-linear shaping (higher = more contrast)
+LOOKAHEAD_SEC = 0.05   # seconds to lookahead
+MAKEUP_GAIN_DB = 20.0  # overall gain for monitoring
+
+Sertraline cl (click limited version) - Rehearsal 2
+---------------------------------------------------
+MIN_GAIN = 0.25         # lowest click gain in quiet sections
+SMOOTHING = 50         # number of RMS frames to average
+SHAPE = 2            # non-linear shaping (higher = more contrast)
+LOOKAHEAD_SEC = 0.05   # seconds to lookahead
+MAKEUP_GAIN_DB = 20.0
+
+"""
 # === LOAD AUDIO ===
 print("Loading audio files...")
 song, sr = librosa.load(SONG_FILE, sr=None, mono=True)
